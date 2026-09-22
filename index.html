@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>no plan, just commits</title>
-  <meta name="description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components.">
+  <meta name="description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components, self-hosted photo frames.">
   <link rel="canonical" href="https://no-plan.dev/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://no-plan.dev/">
   <meta property="og:title" content="no plan, just commits">
-  <meta property="og:description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components.">
+  <meta property="og:description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components, self-hosted photo frames.">
   <meta property="og:image" content="https://no-plan.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -61,7 +61,10 @@
       min-height: 100dvh;
       display: grid;
       place-items: center;
-      overflow: hidden;
+      /* keeps the content reachable instead of clipping it when it outgrows the window */
+      place-items: safe center;
+      padding: clamp(1.5rem, 6vmin, 3rem) 1rem;
+      overflow-x: hidden;
     }
 
     /* ── cosmic backdrop ── */
@@ -272,9 +275,10 @@
     /* ── projects ── */
     .projects {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 2.2rem;
-      width: min(46rem, 88vw);
+      /* the guide lines sit at 12%/88%, so stay inside that band */
+      width: min(62rem, 72vw);
       animation: reveal .8s cubic-bezier(.16, 1, .3, 1) .6s both;
     }
 
@@ -363,8 +367,17 @@
     }
     .p-site:hover { color: var(--text); }
 
+    /* below this the guide lines are hidden, so the content can use the full width again */
+    @media (max-width: 960px) {
+      .projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.6rem 2.2rem;
+        width: min(42rem, 88vw);
+      }
+    }
+
     @media (max-width: 640px) {
-      .projects { grid-template-columns: 1fr; gap: 1.3rem; }
+      .projects { grid-template-columns: 1fr; gap: 1.3rem; width: min(24rem, 88vw); }
     }
 
     /* ── structural lines ── */
@@ -427,6 +440,11 @@
 
     .coords--tl { top: 5.5vmin; left: calc(12% + 12px); }
     .coords--br { bottom: 5.5vmin; right: calc(12% + 12px); }
+
+    /* the fixed chrome starts colliding with the text once the window gets small */
+    @media (max-width: 960px), (max-height: 600px) {
+      .coords, .corners, .h-lines { display: none; }
+    }
 
     @keyframes reveal {
       from {
@@ -504,6 +522,12 @@
         <a class="p-name" href="https://github.com/mateuszsikora/esphome-homewhiz" target="_blank" rel="noopener noreferrer" aria-label="esphome-homewhiz on GitHub">esphome-homewhiz</a>
         <p class="p-meta">integration &middot; Python</p>
         <p class="p-desc">Beko / Grundig appliances in ESPHome over Bluetooth</p>
+      </div>
+      <div class="p-col">
+        <span class="p-index">04</span>
+        <a class="p-name" href="https://github.com/mateuszsikora/home-gallery" target="_blank" rel="noopener noreferrer" aria-label="home-gallery on GitHub">home-gallery</a>
+        <p class="p-meta">app &middot; TypeScript</p>
+        <p class="p-desc">photos sent to a Telegram bot -&gt; fullscreen photo frame</p>
       </div>
     </section>
   </main>
