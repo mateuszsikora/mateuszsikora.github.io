@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>no plan, just commits</title>
-  <meta name="description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components, self-hosted photo frames.">
+  <meta name="description" content="Mateusz Sikora — local-first smart home projects and hardware tools: ESP32 wall panels, Android kiosks, ESPHome components, photo frames, thermal camera viewer, ESP32 board farm and test tooling.">
   <link rel="canonical" href="https://no-plan.dev/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://no-plan.dev/">
   <meta property="og:title" content="no plan, just commits">
-  <meta property="og:description" content="Mateusz Sikora — local-first smart home projects: ESP32 wall panels, Android kiosks, ESPHome components, self-hosted photo frames.">
+  <meta property="og:description" content="Mateusz Sikora — local-first smart home projects and hardware tools: ESP32 wall panels, Android kiosks, ESPHome components, photo frames, thermal camera viewer, ESP32 board farm and test tooling.">
   <meta property="og:image" content="https://no-plan.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -324,6 +324,8 @@
       margin-bottom: -.6rem;
     }
 
+    .projects-label--next { margin-top: 1rem; }
+
 
 
     .p-name {
@@ -528,6 +530,27 @@
         <a class="p-name" href="https://github.com/mateuszsikora/home-gallery" target="_blank" rel="noopener noreferrer" aria-label="home-gallery on GitHub">home-gallery</a>
         <p class="p-meta">app &middot; TypeScript</p>
         <p class="p-desc">photos sent to a Telegram bot -&gt; fullscreen photo frame</p>
+      </div>
+
+      <p class="projects-label projects-label--next">// hardware tools</p>
+      <div class="p-col">
+        <span class="p-index">05</span>
+        <a class="p-name" href="https://github.com/mateuszsikora/irvis" target="_blank" rel="noopener noreferrer" aria-label="irvis on GitHub">irvis</a>
+        <p class="p-meta">app &middot; TypeScript</p>
+        <p class="p-desc">desktop viewer for USB-C thermal cameras (InfiRay P2 Pro)</p>
+        <a class="p-site" href="https://no-plan.dev/irvis/" target="_blank" rel="noopener noreferrer">site &#8599;</a>
+      </div>
+      <div class="p-col">
+        <span class="p-index">06</span>
+        <a class="p-name" href="https://github.com/mateuszsikora/boardyard" target="_blank" rel="noopener noreferrer" aria-label="boardyard on GitHub">boardyard</a>
+        <p class="p-meta">service &middot; TypeScript</p>
+        <p class="p-desc">Raspberry Pi farm of ESP32 boards that agents lease and flash</p>
+      </div>
+      <div class="p-col">
+        <span class="p-index">07</span>
+        <a class="p-name" href="https://github.com/mateuszsikora/esp32-testing-library" target="_blank" rel="noopener noreferrer" aria-label="esp32-testing-library on GitHub">esp32-testing-library</a>
+        <p class="p-meta">library &middot; Python</p>
+        <p class="p-desc">pytest plugin that tests ESP32 firmware through its wires</p>
       </div>
     </section>
   </main>
